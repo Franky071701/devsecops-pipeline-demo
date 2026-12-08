@@ -1,13 +1,13 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home appuser
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
-    && pip install --no-cache-dir -r requirements.txt \
-    && find / -name "*setuptools*70.3.0*" -exec rm -rf {} + 2>/dev/null || true
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip uninstall -y setuptools wheel 2>/dev/null || true \
+    && rm -rf /usr/local/lib/python*/ensurepip
 COPY app.py .
 
 USER appuser
