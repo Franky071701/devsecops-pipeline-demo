@@ -6,7 +6,7 @@ from flask import Flask, request
 app = Flask(__name__)
 
 # Intentional Vulnerability 1: Hardcoded API Secret (Gitleaks)
-STRIPE_LIVE_KEY = "sk_live_51H7xK2AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdef"
+STRIPE_LIVE_KEY = "sk_live_51N9zQ8K2mP7vX4wR9tY6bC3nM8jL5hF2dG1sA4qW7eR9tY2uI6oP3aS8dF"
 
 @app.route("/user")
 def get_user():
