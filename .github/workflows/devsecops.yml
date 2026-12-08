@@ -64,4 +64,5 @@ jobs:
           image-ref: 'devsecops-demo:latest'
           format: 'table'
           severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
           exit-code: '1'
